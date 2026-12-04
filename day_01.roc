@@ -19,11 +19,11 @@ main! = |_| {
 		|id_a, id_b| id_b.1.order_relative_to(id_a.1),
 	).map(|id| id.0)
 
-	part_1 = sorted_ids.split_at(3).before.fold(1, |product, id| product * id)
+	part_1 = sorted_ids.take_first(3).fold(1, |product, id| product * id)
 
 	dbg part_1
 
-	part_2 = sorted_ids.split_at(sorted_ids.len() - 3).others.fold(1, |product, id| product * id)
+	part_2 = sorted_ids.take_last(3).fold(1, |product, id| product * id)
 
 	dbg part_2
 
