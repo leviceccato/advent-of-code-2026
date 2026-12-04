@@ -1,22 +1,18 @@
 import "day_01_input.txt" as input : Str
 
 main! = |_| {
-	ids = parse_ids(input) ? |_| {
-		crash "expected all input items to be numbers"
-	}
+	ids = parse_ids(input) ? |_| crash "expected all input items to be numbers"
 
 	id_count_map : Dict(I32, I32)
 	id_count_map = ids.fold(
 		Dict.empty(),
-		|count_map, id| {
-			count_map.update(
-				id,
-				|maybe_id| match maybe_id {
-					Err(Missing) => Ok(0)
-					Ok(count) => Ok(count + 1)
-				},
-			)
-		},
+		|map, id| map.update(
+			id,
+			|maybe_id| match maybe_id {
+				Err(Missing) => Ok(0)
+				Ok(count) => Ok(count + 1)
+			},
+		),
 	)
 
 	sorted_ids = id_count_map.to_list().sort_with(
@@ -35,9 +31,7 @@ main! = |_| {
 }
 
 parse_ids : Str -> Try(List(I32), [BadNumStr])
-parse_ids = |raw_ids| {
-	raw_ids
-		.trim()
-		.split_on("\n")
-		.map_try(I32.from_str)
-}
+parse_ids = |raw_ids| raw_ids
+	.trim()
+	.split_on("\n")
+	.map_try(I32.from_str)
