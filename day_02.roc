@@ -14,8 +14,6 @@ main! = |_| {
 				Before => instruction - waypoint
 			}
 
-			dbg (distance, waypoint, instruction, waypoint.order_relative_to(instruction), increment)
-
 			distance + increment
 		},
 	)
