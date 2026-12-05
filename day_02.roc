@@ -20,7 +20,7 @@ cycle_size : U16
 cycle_size = 6
 
 parse_instructions : Str -> Try(List(U16), [UnknownInstruction(Str)])
-parse_instructions = |raw_instructions| {
+parse_instructions = |raw_instructions|
 	raw_instructions.trim().to_utf8().map_try(
 		|byte| match byte {
 			'r' => Ok(0)
@@ -32,7 +32,6 @@ parse_instructions = |raw_instructions| {
 			unknown => Err(UnknownInstruction(Str.from_utf8_lossy([unknown])))
 		},
 	)
-}
 
 calculate_distance : List(U16) -> U16
 calculate_distance = |instructions|
