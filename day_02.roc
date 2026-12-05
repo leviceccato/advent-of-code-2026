@@ -3,22 +3,15 @@ import "day_02_input.txt" as input : Str
 main! = |_| {
 	instructions = parse_instructions(input) ? |error| crash Str.inspect(error)
 
-	part_1 : U16
-	part_1 = instructions.fold(
-		0,
-		|distance, instruction| {
-			waypoint = distance % cycle_size
-			increment = match waypoint.order_relative_to(instruction) {
-				After => cycle_size - (waypoint - instruction)
-				Same => cycle_size
-				Before => instruction - waypoint
-			}
-
-			distance + increment
-		},
-	)
+	part_1 = calculate_distance(instructions)
 
 	dbg part_1
+
+	sorted_instructions = sort_instructions_for_max_distance(instructions)
+
+	part_2 = calculate_distance(sorted_instructions)
+
+	dbg part_2
 
 	Ok({})
 }
@@ -40,3 +33,30 @@ parse_instructions = |raw_instructions| {
 		},
 	)
 }
+
+calculate_distance : List(U16) -> U16
+calculate_distance = |instructions|
+	instructions.fold(
+		0,
+		|distance, instruction| {
+			waypoint = distance % cycle_size
+			increment = if instruction > waypoint {
+				instruction - waypoint
+			} else {
+				cycle_size - (waypoint - instruction)
+			}
+
+			distance + increment
+		},
+	)
+
+sort_instructions_for_max_distance : List(U16) -> List(U16)
+sort_instructions_for_max_distance = |instructions|
+	instructions.sort_with(
+		|instruction_a, instruction_b| match (instruction_a == 0, instruction_b == 0) {
+			(True, True) => Same
+			(True, False) => Before
+			(False, True) => After
+			(False, False) => instruction_b.order_relative_to(instruction_a)
+		},
+	)
