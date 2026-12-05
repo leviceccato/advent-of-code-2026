@@ -1,7 +1,7 @@
 import "day_01_input.txt" as input : Str
 
 main! = |_| {
-	ids = parse_ids(input) ? |_| crash "expected all input items to be numbers"
+	ids = parse_ids(input) ? |error| crash Str.inspect(error)
 
 	id_count_map : Dict(I32, I32)
 	id_count_map = ids.fold(
