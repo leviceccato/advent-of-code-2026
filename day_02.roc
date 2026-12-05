@@ -52,10 +52,9 @@ calculate_distance = |instructions|
 sort_instructions_for_max_distance : List(U16) -> List(U16)
 sort_instructions_for_max_distance = |instructions|
 	instructions.sort_with(
-		|instruction_a, instruction_b| match (instruction_a == 0, instruction_b == 0) {
-			(True, True) => Same
-			(True, False) => Before
-			(False, True) => After
-			(False, False) => instruction_b.order_relative_to(instruction_a)
+		|instruction_a, instruction_b| if instruction_a == 0 or instruction_b == 0 {
+			instruction_a.order_relative_to(instruction_b)
+		} else {
+			instruction_b.order_relative_to(instruction_a)
 		},
 	)
